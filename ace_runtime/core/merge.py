@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import copy
-from typing import List, Optional
 
 from ace_runtime.playbook.models import PlaybookCollection
 from ace_runtime.schemas import Delta, DeltaOperation, PlaybookBullet

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
-from typing import List, Optional
+from typing import Optional
 
 from ace_runtime.llm.base import BaseLLM
 from ace_runtime.playbook.models import PlaybookCollection

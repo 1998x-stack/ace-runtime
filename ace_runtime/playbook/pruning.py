@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 import math
-from typing import List
 
 from ace_runtime.config import ACEConfig
 from ace_runtime.schemas import PlaybookBullet

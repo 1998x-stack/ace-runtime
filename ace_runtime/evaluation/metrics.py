@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from ace_runtime.schemas import Delta, DeltaOperation, PlaybookBullet
+from ace_runtime.schemas import Delta, PlaybookBullet
 
 
 def bullet_reliability_score(bullet: PlaybookBullet) -> float:

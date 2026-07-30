@@ -16,7 +16,6 @@ from ace_runtime.playbook.dedup import Deduplicator
 from ace_runtime.playbook.models import PlaybookCollection
 from ace_runtime.playbook.pruning import prune_playbook
 from ace_runtime.playbook.store import PlaybookStore
-from ace_runtime.schemas import PlaybookBullet
 
 
 # ── Internal helpers ──────────────────────────────────────────────────

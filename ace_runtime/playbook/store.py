@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import List, Optional
 
-from ace_runtime.playbook.models import PlaybookBullet, PlaybookCollection
+from ace_runtime.playbook.models import PlaybookCollection
 from ace_runtime.store.file_store import JSONLStore, JSONStore
 from ace_runtime.store.version import VersionManager
 

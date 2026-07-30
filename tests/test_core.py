@@ -1,9 +1,8 @@
 """Tests for core pipeline — Generator, Reflector, Curator, merge."""
 
-import json
 import tempfile
 from pathlib import Path
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock
 
 import pytest
 
@@ -138,11 +137,7 @@ def test_validate_invalid_merge(sample_playbook) -> None:
 
 def test_generator_error_handling() -> None:
     """Generator returns Trajectory with answer='ERROR: ...' on failure."""
-    mock_llm = MagicMock()
-    # Use a non-existent prompt path to trigger a FileNotFoundError
-    gen = type("Generator", (), {"llm": mock_llm, "prompt_path": "/nonexistent/prompt.txt", "max_steps": 25})()
-
-    # Directly test the exception case
+    # Directly test the exception case by creating a Trajectory with ERROR
     traj = Trajectory(
         run_id="gen-0",
         task="test",

@@ -6,7 +6,7 @@ embeddings if available) to detect near-duplicate content.
 
 from __future__ import annotations
 
-from typing import List, Optional, Set
+from typing import Optional
 
 from ace_runtime.schemas import PlaybookBullet
 

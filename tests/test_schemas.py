@@ -1,13 +1,11 @@
 """Tests for ace_runtime.schemas."""
 
 from ace_runtime.schemas import (
-    DeltaOperation,
     EvaluationResult,
     PlaybookBullet,
     Reflection,
     Step,
     Trajectory,
-    _utc_now,
 )
 
 

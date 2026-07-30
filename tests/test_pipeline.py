@@ -4,19 +4,12 @@ from __future__ import annotations
 
 import tempfile
 from pathlib import Path
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock
 
 import pytest
 
 from ace_runtime.config import ACEConfig
-from ace_runtime.core.merge import deterministic_merge
-from ace_runtime.evaluation import (
-    Evaluator,
-    bullet_reliability_score,
-    compute_delta_safety,
-    delta_safety_score,
-)
-from ace_runtime.evaluation.evaluator import Evaluator
+from ace_runtime.evaluation import Evaluator
 from ace_runtime.evaluation.metrics import (
     bullet_reliability_score,
     compute_delta_safety,
@@ -26,7 +19,6 @@ from ace_runtime.core.pipeline import ace_offline_epoch, run_online_step
 from ace_runtime.schemas import (
     Delta,
     DeltaOperation,
-    EvaluationResult,
     PlaybookBullet,
     Trajectory,
 )
