@@ -35,10 +35,6 @@ class PlaybookBullet(BaseModel):
         return (self.helpful + 1) / (total + 2)
 
 
-class BulletTag(BaseModel):
-    """Tag for categorizing bullet entries."""
-
-
 class PlaybookVersion(BaseModel):
     """A versioned snapshot of the playbook."""
 
@@ -103,7 +99,7 @@ class Reflection(BaseModel):
     run_id: str
     task: str
     trajectory_id: str
-    bullet_tags: Dict[str, BulletTag] = Field(default_factory=dict)
+    bullet_tags: Dict[str, str] = Field(default_factory=dict)
     root_cause: Optional[str] = None
     lesson: Optional[str] = None
     correct_approach: Optional[str] = None

@@ -179,15 +179,18 @@ class TestPipeline:
     def test_offline_epoch_basic(self) -> None:
         """ace_offline_epoch runs end-to-end with mocked LLM."""
         mock_llm = MagicMock()
-        # Generator's run() calls llm.generate() → returns answer
-        mock_llm.generate.return_value = "42"
-        # Reflector's run() calls llm.generate_json() → returns reflection
+        # Generator's run() now calls llm.generate_json() → returns structured answer
         mock_llm.generate_json.return_value = {
+            "answer": "42",
+            "trajectory_steps": [{"action": "compute", "output": "42"}],
+            "used_bullet_ids": [],
+            # Also used by Reflector + Curator
             "bullet_tags": {},
             "root_cause": None,
             "lesson": None,
             "correct_approach": None,
             "confidence": 0.5,
+            "operations": [],
         }
 
         prompt_path = self._make_prompt_file()
@@ -214,11 +217,13 @@ class TestPipeline:
     def test_offline_epoch_failure_path(self) -> None:
         """ace_offline_epoch handles failures with curator merge."""
         mock_llm = MagicMock()
-        mock_llm.generate.return_value = "wrong"
-        # Both Reflector and Curator call generate_json — include
-        # bullet_tags for reflector + operations for curator
+        # Generator calls generate_json() — return a wrong answer
         mock_llm.generate_json.return_value = {
-            "bullet_tags": {"math-00001": {"tag": "harmful"}},
+            "answer": "wrong",
+            "trajectory_steps": [{"action": "compute", "output": "wrong"}],
+            "used_bullet_ids": ["math-00001"],
+            # Both Reflector and Curator — include bullet_tags + operations
+            "bullet_tags": {"math-00001": "harmful"},
             "root_cause": "wrong approach",
             "lesson": "use correct formula",
             "correct_approach": "use 42",
@@ -264,13 +269,16 @@ class TestPipeline:
     def test_online_step_passes(self) -> None:
         """run_online_step handles a successful step."""
         mock_llm = MagicMock()
-        mock_llm.generate.return_value = "some answer"
         mock_llm.generate_json.return_value = {
+            "answer": "some answer",
+            "trajectory_steps": [],
+            "used_bullet_ids": [],
             "bullet_tags": {},
             "root_cause": None,
             "lesson": None,
             "correct_approach": None,
             "confidence": 0.5,
+            "operations": [],
         }
 
         prompt_path = self._make_prompt_file()
@@ -294,10 +302,13 @@ class TestPipeline:
     def test_online_step_error(self) -> None:
         """run_online_step handles an error-generating trajectory."""
         mock_llm = MagicMock()
-        mock_llm.generate.return_value = "ERROR: something failed"
-        # Shared mock: Reflector + Curator both call generate_json
+        # Generator call — returns error
         mock_llm.generate_json.return_value = {
-            "bullet_tags": {"my-00001": {"tag": "harmful"}},
+            "answer": "ERROR: something failed",
+            "trajectory_steps": [{"action": "run", "output": "ERROR"}],
+            "used_bullet_ids": ["my-00001"],
+            # Reflector + Curator response
+            "bullet_tags": {"my-00001": "harmful"},
             "root_cause": "error state",
             "lesson": "handle errors",
             "correct_approach": "add try/except",

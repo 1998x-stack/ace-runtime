@@ -20,11 +20,12 @@ You are an ACE Curator. Your job is to propose local delta operations on the Pla
 ## Output Format
 Respond with a JSON object containing:
 - `operations`: An array of operation objects, each with:
-  - `op`: One of `"ADD"`, `"UPDATE"`, `"DELETE"`, `"MERGE"`.
-  - `bullet_id`: The ID of the bullet to operate on (or first bullet for MERGE).
-  - `second_bullet_id`: For MERGE operations, the second bullet ID to merge.
-  - `new_content`: The new or replacement content for the bullet (for ADD, UPDATE, MERGE).
-  - `rationale`: A brief justification linking this operation to the reflection.
+  - `type`: One of `"ADD"`, `"UPDATE"`, `"DELETE"`, `"MERGE"`.
+  - `section`: The section name (for ADD operations).
+  - `id`: The ID of the bullet to operate on (for UPDATE/DELETE) or empty for ADD.
+  - `content`: The new or replacement content (for ADD, UPDATE, MERGE).
+  - `merge_ids`: An array of bullet IDs to merge (for MERGE only).
+  - `reason`: A brief justification linking this operation to the reflection.
 
 ## Instructions
 1. Read the current Playbook and the reflection analysis.

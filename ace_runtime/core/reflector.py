@@ -9,7 +9,7 @@ from ace_runtime.schemas import EvaluationResult, Reflection, Trajectory
 
 class Reflector:
     """The Reflector reviews a trajectory with evaluation feedback and
-    produces a structured Reflection — including tag bullets for each
+    produces a structured Reflection — including tagging bullets for each
     used playbook bullet."""
 
     def __init__(self, llm: BaseLLM, prompt_path: str) -> None:
@@ -25,8 +25,8 @@ class Reflector:
         """Analyse *task_traj* given *evaluation* feedback.
 
         Reads the prompt template, substitutes ``{task}``,
-        ``{trajectory}``, ``{feedback}``, and ``{used_bullets}``,
-        then calls the LLM.
+        ``{trajectory}`` (full JSON), ``{feedback}``, and
+        ``{used_bullets}``, then calls generate_json().
         """
         with open(self.prompt_path) as f:
             template = f.read()
@@ -36,9 +36,12 @@ class Reflector:
             for bid in task_traj.used_bullet_ids
         )
 
+        # Pass the full trajectory JSON (not just answer)
+        trajectory_json = task_traj.model_dump_json(indent=2)
+
         prompt = (
             template.replace("{task}", task_traj.task)
-            .replace("{trajectory}", task_traj.answer or "")
+            .replace("{trajectory}", trajectory_json)
             .replace("{feedback}", evaluation.feedback or "")
             .replace("{used_bullets}", used_bullets_text)
         )
@@ -47,7 +50,7 @@ class Reflector:
         result = self.llm.generate_json(prompt)
 
         return Reflection(
-            run_id=evaluation.run_id,
+            run_id=task_traj.run_id,
             task=task_traj.task,
             trajectory_id=task_traj.run_id,
             bullet_tags=result.get("bullet_tags", {}),
