@@ -9,9 +9,13 @@
   <a href="https://arxiv.org/abs/2510.04618"><img src="https://img.shields.io/badge/arXiv-2510.04618-b31b1b" alt="arXiv 2510.04618"></a>
 </p>
 
+> 中文一句话：ACE（Agentic Context Engineering，Agent 化上下文工程）是一套让 LLM agent「不调权重、只靠演进上下文库（playbook）来自我提升」的框架——通过生成→评估→反思→策展→确定性合并的闭环，让 agent 在推理时反复读取不断自愈的知识库。源自 Stanford / SambaNova / UC Berkeley 的论文（ICLR 2026）。
+
 ---
 
 ## What is ACE?
+
+> 中文要点：核心是 playbook（结构化知识库，agent 推理时读取）——分离线（批量学习）与在线（实时学习）两种模式。
 
 **Agentic Context Engineering (ACE)** is a framework for building self-improving LLM agents. Instead of fine-tuning model weights, ACE maintains a **playbook** — an evolving collection of structured knowledge bullets that the agent reads at inference time. Through a closed loop of generation, evaluation, reflection, and curation, the playbook grows and refines itself over time, enabling the agent to accumulate experience without weight updates.
 
@@ -259,6 +263,18 @@ ACE uses `ACEConfig` with Pydantic v2 field validation. Configuration can be pas
 | `dedup_threshold` | `float` | `0.9` | [0, 1] | Jaccard similarity threshold for dedup |
 
 ---
+
+## The Harness Lineage / 家族关系
+
+`ace-runtime` 与 harness 家族互补而非竞争：harness 提供「执行循环 + 工具」等**机制基础设施**，ACE 提供「agent 的长期记忆如何通过闭环自我改进」的**上下文工程**能力：
+
+| 成员 | 关注点 | 与 ace-runtime 的关系 |
+|------|--------|------------------------|
+| `tiny/mid/effective-harness` | 执行循环 / 工具 / 编排 | ace 可接入其中：运行时注入 playbook 演进的知识 |
+| `ralph-loop` / `loop-runner` | 自治验证循环 | ace 的「生成→评估→反思→策展」与这些循环呼应；ace 把「学什么」产品化 |
+| **ace-runtime** | 自改进上下文 | --- 本仓库（playbook / bullet / delta / offline+online） |
+
+> 定位：本仓库是**研究导向**（arXiv 2510.04618）的上下文工程运行时，非通用执行 harness。
 
 ## Project Structure
 
